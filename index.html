@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Deficit Fitness Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Calorie Deficit Tracker</h1>
+      <p>Log your intake, exercises, and track your deficit</p>
+    </header>
+
+    <!-- Profile Section -->
+    <section id="profile-section">
+      <h2>Set Up Your Profile</h2>
+      <form id="profile-form">
+        <input type="number" id="age" placeholder="Age" required>
+        <input type="number" id="weight" placeholder="Weight (kg)" required>
+        <input type="number" id="height" placeholder="Height (cm)" required>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <select id="activity">
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Lightly Active</option>
+          <option value="1.55">Moderately Active</option>
+          <option value="1.725">Very Active</option>
+          <option value="1.9">Super Active</option>
+        </select>
+        <button type="submit">Calculate TDEE</button>
+      </form>
+      <div id="tdee-result"></div>
+    </section>
+
+    <!-- Intake Log -->
+    <section id="intake-section">
+      <h2>Log Food Intake</h2>
+      <form id="intake-form">
+        <input type="text" id="food-name" placeholder="Food Name" required>
+        <input type="number" id="intake-calories" placeholder="Calories" required>
+        <button type="submit">Add Intake</button>
+      </form>
+    </section>
+
+    <!-- Exercise Log -->
+    <section id="exercise-section">
+      <h2>Log Exercise</h2>
+      <form id="exercise-form">
+        <input type="text" id="exercise-name" placeholder="Exercise Name" required>
+        <input type="number" id="burned-calories" placeholder="Calories Burned" required>
+        <button type="submit">Add Exercise</button>
+      </form>
+    </section>
+
+    <!-- Logs and Deficit -->
+    <section id="logs-section">
+      <h2>Your Daily Logs</h2>
+      <ul id="intake-list"></ul>
+      <ul id="exercise-list"></ul>
+      <h3>Total Intake: <span id="total-intake">0</span> cal</h3>
+      <h3>Total Burned (Exercise): <span id="total-burned">0</span> cal</h3>
+      <h3>Daily Deficit: <span id="deficit">0</span> cal</h3>
+    </section>
+
+    <!-- Chart -->
+    <section id="chart-section">
+      <h2>Progress Chart</h2>
+      <canvas id="deficitChart"></canvas>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
